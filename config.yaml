@@ -1,0 +1,64 @@
+# Konfiguracja Myślącej Kamery
+camera:
+  width: 1280
+  height: 720
+  device_id: 0
+  fps: 30
+
+yolo:
+  model_path: "yolov8s.pt"
+  confidence_threshold: 0.55
+  target_classes: [0, 41, 63, 67, 73]  # osoba, kubek, laptop, telefon, książka
+  persist: true
+
+clip:
+  model_name: "ViT-B-16"
+  pretrained: "openai"
+  queue_size: 5
+  batch_size: 1
+  cache_ttl: 30  # sekundy
+
+ui:
+  theme: "dark"
+  font_path: "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+  font_size: 20
+  show_fps: true
+  show_stats: true
+  show_xai: true
+  animation_enabled: true
+
+scan_zone:
+  x1_percent: 0.25
+  y1_percent: 0.15
+  x2_percent: 0.75
+  y2_percent: 0.85
+  color: [255, 255, 255]
+  thickness: 2
+
+colors:
+  primary: [0, 150, 255]      # Niebieski
+  secondary: [255, 100, 0]    # Pomarańczowy
+  success: [0, 255, 100]      # Zielony
+  warning: [255, 255, 0]      # Żółty
+  danger: [255, 50, 50]       # Czerwony
+  text: [255, 255, 255]       # Biały
+  background: [20, 20, 40]    # Ciemny niebieski
+
+xai:
+  show_confidence: true
+  show_top_n: 3
+  confidence_threshold: 0.3
+  history_length: 10
+
+logging:
+  level: "INFO"
+  file: "logs/camera.log"
+  max_size_mb: 10
+  backup_count: 5
+
+export:
+  enabled: true
+  format: "json"
+  output_dir: "exports"
+  auto_save: false
+  save_interval: 60  # sekundy
